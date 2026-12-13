@@ -5,8 +5,9 @@ import {
   computeSpecificity,
   INHERITED_PROPERTIES,
 } from '../../src/dom/css-cascade.js';
-import { Element } from '../../src/dom/index.js';
+import { Element, Document } from '../../src/dom/index.js';
 import { Window } from '../../src/dom/window.js';
+import { matchesSelector } from '../../src/dom/selector.js';
 
 describe('parseStyleSheet', () => {
   it('should parse a simple stylesheet', () => {
@@ -290,10 +291,6 @@ describe('@supports rule parsing', () => {
 
 describe(':root selector matching', () => {
   it('should match :root on document element', () => {
-    const { matchesSelector } =
-      require('../../src/dom/selector.js') as typeof import('../../src/dom/selector.js');
-    const { Document } =
-      require('../../src/dom/index.js') as typeof import('../../src/dom/index.js');
     const doc = new Document();
     const html = doc.createElement('html');
     doc.appendChild(html);
@@ -301,10 +298,6 @@ describe(':root selector matching', () => {
   });
 
   it('should not match :root on non-root elements', () => {
-    const { matchesSelector } =
-      require('../../src/dom/selector.js') as typeof import('../../src/dom/selector.js');
-    const { Document } =
-      require('../../src/dom/index.js') as typeof import('../../src/dom/index.js');
     const doc = new Document();
     const html = doc.createElement('html');
     doc.appendChild(html);
