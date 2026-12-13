@@ -176,7 +176,9 @@ third-party code.
 | `range.ts`                 | `Range`                                       |
 | `selection.ts`             | `Selection`                                   |
 | `css-cascade.ts`           | CSS parsing, specificity, cascade, shorthand  |
-|                            | expansion                                     |
+|                            | expansion, `var()` resolution, `calc()`       |
+| `css-color.ts`             | Color parsing (hex, rgb, hsl, named), WCAG    |
+|                            | contrast utilities, `currentColor` resolution |
 | `svg.ts`                   | SVG element classes (`SVGSVGElement`,         |
 |                            | `SVGPathElement`, `SVGCircleElement`, etc.)   |
 | `canvas.ts`                | `CanvasRenderingContext2D`, `CanvasGradient`, |
@@ -197,6 +199,34 @@ third-party code.
 | `abort.ts`           | `AbortController`, `AbortSignal`              |
 | `web-apis.ts`        | `atob`, `btoa`, `TextEncoder`, `TextDecoder`, |
 |                      | `structuredClone`, `crypto`                   |
+
+### CSS Cascade Pipeline
+
+When `getComputedStyle(element)` is called, the CSS engine processes
+styles through this pipeline:
+
+1. **Rule collection** — Parse all `<style>` elements and loaded external
+   stylesheets into CSS rules
+2. **Variable map construction** — Walk the ancestor chain to build a map
+   of CSS custom properties (`--var`) for inheritance
+3. **Default display** — Apply default `display` values based on tag name
+   (e.g., `div` → `block`, `span` → `inline`)
+4. **Specificity resolution** — Match applicable rules sorted by
+   specificity `[id, class, element]` and source order
+5. **`var()` resolution** — Resolve custom property references using the
+   variable map, with cyclic reference detection and fallback values
+6. **`calc()` resolution** — Evaluate arithmetic expressions with unit
+   awareness
+7. **Inline style overlay** — Apply inline styles with proper `!important`
+   precedence handling
+8. **Inheritance** — Inherit inheritable properties (color, font-size,
+   etc.) from parent elements when not set locally
+9. **`currentColor` resolution** — Replace `currentColor` keywords with
+   the computed `color` value
+
+The pipeline supports `@media` queries (evaluated against the Window
+context), `@supports` rules (treated as always supported), and shorthand
+expansion (18 CSS shorthands expanded to longhand equivalents).
 
 ## Mocking Module
 

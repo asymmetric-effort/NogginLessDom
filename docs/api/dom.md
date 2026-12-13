@@ -778,10 +778,68 @@ div.style.setProperty('color', 'green', 'important');
 
 The following shorthand properties are automatically expanded to longhands:
 
-- `margin` / `padding` to `*-top`, `*-right`, `*-bottom`, `*-left`
-- `border` to `border-width`, `border-style`, `border-color`
-- `background` to `background-color`
-- `font` to `font-weight`, `font-size`, `line-height`, `font-family`
+- `margin` / `padding` / `inset` — `*-top`, `*-right`, `*-bottom`, `*-left`
+- `border` / `border-top` / `border-right` / `border-bottom` / `border-left` — width, style, color
+- `border-radius` — `*-top-left`, `*-top-right`, `*-bottom-right`, `*-bottom-left`
+- `outline` — `outline-width`, `outline-style`, `outline-color`
+- `background` — `background-color`, `background-image`, `background-repeat`, `background-attachment`, `background-size`
+- `font` — `font-weight`, `font-size`, `line-height`, `font-family`
+- `flex` — `flex-grow`, `flex-shrink`, `flex-basis`
+- `overflow` — `overflow-x`, `overflow-y`
+- `gap` — `row-gap`, `column-gap`
+- `place-items` / `place-content` / `place-self` — align/justify pairs
+- `list-style` — `list-style-type`, `list-style-position`, `list-style-image`
+- `text-decoration` — `text-decoration-line`, `text-decoration-style`, `text-decoration-color`
+- `transition` — `transition-property`, `transition-duration`, `transition-timing-function`, `transition-delay`
+- `animation` — `animation-name`, `animation-duration`, `animation-timing-function`, `animation-delay`, `animation-iteration-count`, `animation-direction`, `animation-fill-mode`, `animation-play-state`
+- `columns` — `column-count`, `column-width`
+
+See the [CSS Engine Reference](css-engine.md) for full details.
+
+#### currentColor Resolution
+
+`getComputedStyle()` resolves `currentColor` references to the computed
+`color` value of the element:
+
+```typescript
+div.style.color = 'red';
+div.style.borderColor = 'currentColor';
+const computed = win.getComputedStyle(div);
+computed.getPropertyValue('border-color'); // 'red'
+```
+
+#### Box Model Properties
+
+Elements expose layout metrics that can be computed from CSS styles or
+set explicitly for testing:
+
+```typescript
+div.style.width = '200px';
+div.style.paddingLeft = '10px';
+div.style.paddingRight = '10px';
+div.offsetWidth; // 220 (content-box: width + padding)
+
+div.style.boxSizing = 'border-box';
+div.offsetWidth; // 200 (border-box: width includes padding)
+```
+
+Available properties: `offsetWidth`, `offsetHeight`, `offsetLeft`,
+`offsetTop`, `clientWidth`, `clientHeight`, `clientLeft`, `clientTop`,
+`scrollWidth`, `scrollHeight`, `scrollLeft`, `scrollTop`.
+
+For test scenarios requiring specific dimensions:
+
+```typescript
+element.setLayoutMetrics({
+  offsetWidth: 500,
+  offsetHeight: 300,
+  clientWidth: 480,
+  clientHeight: 280,
+});
+
+element.setBoundingClientRect({ x: 10, y: 20, width: 100, height: 50 });
+element.getBoundingClientRect(); // { x: 10, y: 20, width: 100, height: 50, ... }
+```
 
 ---
 
