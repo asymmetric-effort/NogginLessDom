@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseArgs, showHelp } from '../../src/cli.js';
-import { mergeConfig, validateConfig } from '../../src/coverage/config.js';
+import { mergeConfig } from '../../src/coverage/config.js';
 import { VALID_REPORTER_NAMES } from '../../src/coverage/reporters/index.js';
 
 describe('integration: CLI + coverage config + reporters', () => {

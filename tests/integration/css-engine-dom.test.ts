@@ -3,7 +3,6 @@ import {
   expect,
   Document,
   Element,
-  Window,
   createWindow,
   parseColor,
   colorToHex,
