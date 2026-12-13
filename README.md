@@ -14,7 +14,7 @@ utilities, code coverage, snapshot testing, and dependency analysis -- all with
 using only Node.js built-in modules. No third-party code ships to consumers,
 eliminating the supply chain attack surface entirely.
 
-**v0.0.45** -- 86 source files, 32K+ lines of TypeScript, 4200+ tests.
+**v0.0.46** -- 86 source files, 32K+ lines of TypeScript, 4800+ tests.
 
 ## Key Features
 
@@ -236,7 +236,7 @@ Full documentation is available in the [`docs/`](docs/) directory:
 | Module          | Key Exports                                                                    | Docs                                      |
 | --------------- | ------------------------------------------------------------------------------ | ----------------------------------------- |
 | **Test Runner** | `describe`, `it`, `test`, lifecycle hooks, `.each`, `.skip`, `.only`, `.retry` | [test-runner.md](docs/api/test-runner.md) |
-| **Assertions**  | `expect()` with 30+ matchers, `.not`, `.resolves`, `.rejects`                  | [assertions.md](docs/api/assertions.md)   |
+| **Assertions**  | `expect()` with 47+ matchers, `.not`, `.resolves`, `.rejects`                  | [assertions.md](docs/api/assertions.md)   |
 | **DOM**         | `Document`, `Element`, 29 HTML elements, 20 event types, `Window`, `Storage`   | [dom.md](docs/api/dom.md)                 |
 | **Mocking**     | `fn`, `spyOn`, `mock`, `vi`, `useFakeTimers`, module mocking                   | [mocking.md](docs/api/mocking.md)         |
 | **Coverage**    | V8 + Istanbul providers, 12 reporters, thresholds, per-test tracking           | [coverage.md](docs/api/coverage.md)       |
