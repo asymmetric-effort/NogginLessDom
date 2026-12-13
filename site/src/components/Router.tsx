@@ -18,6 +18,11 @@ const contentRoutes: Record<string, string> = {
   '/api/assertions': 'api/assertions',
   '/api/dom': 'api/dom',
   '/api/mocking': 'api/mocking',
+  '/api/css-engine': 'api/css-engine',
+  '/api/test-coverage': 'api/test-coverage',
+  '/api/cli': 'api/cli',
+  '/api/coverage': 'api/coverage',
+  '/api/dependency-analysis': 'api/dependency-analysis',
   '/docs': 'docs',
   '/architecture': 'architecture',
   '/developer': 'developer',
@@ -28,7 +33,6 @@ const contentRoutes: Record<string, string> = {
   '/user': 'user',
   '/user/installation': 'user/installation',
   '/user/configuration': 'user/configuration',
-  '/contributing': 'contributing',
 };
 
 export function Router(): ReturnType<typeof createElement> {

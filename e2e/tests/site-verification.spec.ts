@@ -13,8 +13,16 @@ const KNOWN_ROUTES = [
   '#/api/assertions',
   '#/api/dom',
   '#/api/mocking',
+  '#/api/css-engine',
+  '#/api/test-coverage',
+  '#/api/cli',
+  '#/api/coverage',
+  '#/api/dependency-analysis',
   '#/docs',
-  '#/contributing',
+  '#/architecture',
+  '#/user',
+  '#/user/installation',
+  '#/user/configuration',
 ];
 
 test.describe('Site Deployment Verification', () => {
