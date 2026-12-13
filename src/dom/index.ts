@@ -735,6 +735,7 @@ export class Element extends Node {
   private _scrollTop = 0;
   private _scrollWidth = 0;
   private _scrollHeight = 0;
+  private _layoutMetricsExplicit = false;
   private _eventHandlers: Map<string, (event: Event) => void> = new Map();
   private _pointerCapture: Set<number> = new Set();
 
@@ -1392,11 +1393,17 @@ export class Element extends Node {
   }
 
   get offsetWidth(): number {
-    return this._offsetWidth;
+    if (this._layoutMetricsExplicit || this._offsetWidth !== 0) {
+      return this._offsetWidth;
+    }
+    return this._computeBoxDimension('width');
   }
 
   get offsetHeight(): number {
-    return this._offsetHeight;
+    if (this._layoutMetricsExplicit || this._offsetHeight !== 0) {
+      return this._offsetHeight;
+    }
+    return this._computeBoxDimension('height');
   }
 
   get clientLeft(): number {
@@ -1469,6 +1476,7 @@ export class Element extends Node {
   // ---- Test helper ----
 
   setLayoutMetrics(metrics: LayoutMetrics): void {
+    this._layoutMetricsExplicit = true;
     this._offsetWidth = metrics.offsetWidth ?? 0;
     this._offsetHeight = metrics.offsetHeight ?? 0;
     this._offsetLeft = metrics.offsetLeft ?? 0;
@@ -1479,6 +1487,46 @@ export class Element extends Node {
     this._clientTop = metrics.clientTop ?? 0;
     this._scrollWidth = metrics.scrollWidth ?? 0;
     this._scrollHeight = metrics.scrollHeight ?? 0;
+  }
+
+  // ---- Box model computation from styles ----
+
+  private _parsePx(value: string): number {
+    if (!value || value === 'auto' || value === 'none') return 0;
+    const num = parseFloat(value);
+    return Number.isFinite(num) ? num : 0;
+  }
+
+  private _computeBoxDimension(dimension: 'width' | 'height'): number {
+    const style = this.style;
+    const sizeValue = style.getPropertyValue(dimension);
+    if (!sizeValue || sizeValue === 'auto') return 0;
+
+    const size = this._parsePx(sizeValue);
+    const boxSizing = style.getPropertyValue('box-sizing') || 'content-box';
+
+    if (boxSizing === 'border-box') {
+      // border-box: width/height includes padding and border
+      return size;
+    }
+
+    // content-box: add padding and border
+    if (dimension === 'width') {
+      return (
+        size +
+        this._parsePx(style.getPropertyValue('padding-left')) +
+        this._parsePx(style.getPropertyValue('padding-right')) +
+        this._parsePx(style.getPropertyValue('border-left-width')) +
+        this._parsePx(style.getPropertyValue('border-right-width'))
+      );
+    }
+    return (
+      size +
+      this._parsePx(style.getPropertyValue('padding-top')) +
+      this._parsePx(style.getPropertyValue('padding-bottom')) +
+      this._parsePx(style.getPropertyValue('border-top-width')) +
+      this._parsePx(style.getPropertyValue('border-bottom-width'))
+    );
   }
 
   // ---- Event handler property helpers ----

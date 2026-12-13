@@ -1081,6 +1081,9 @@ export class Window {
       resolveCalc,
       // eslint-disable-next-line @typescript-eslint/no-require-imports
     } = require('./css-cascade.js') as typeof import('./css-cascade.js');
+    const { resolveCurrentColor } =
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require('./css-color.js') as typeof import('./css-color.js');
     const computed = new CSSStyleDeclaration();
 
     // Normalize pseudo parameter
@@ -1225,6 +1228,16 @@ export class Window {
         if (!computed.getPropertyValue(prop)) {
           computed.setProperty(prop, val);
         }
+      }
+    }
+
+    // Resolve currentColor references using the computed color property
+    const computedColor = computed.getPropertyValue('color') || 'black';
+    for (let i = 0; i < computed.length; i++) {
+      const prop = computed.item(i);
+      const val = computed.getPropertyValue(prop);
+      if (val && /\bcurrentcolor\b/i.test(val)) {
+        computed.setProperty(prop, resolveCurrentColor(val, computedColor));
       }
     }
 

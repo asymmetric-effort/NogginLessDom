@@ -227,6 +227,18 @@ export {
 export type { CSSRule } from './dom/css-cascade.js';
 
 export {
+  parseColor,
+  colorToHex,
+  colorToRgb,
+  colorToHsl,
+  relativeLuminance,
+  contrastRatio,
+  meetsWCAG,
+  resolveCurrentColor,
+} from './dom/css-color.js';
+export type { RGBAColor } from './dom/css-color.js';
+
+export {
   CustomEvent,
   MouseEvent,
   KeyboardEvent,

@@ -93,6 +93,17 @@ A command-line interface for running tests and performing dependency analysis.
 
 [CLI Reference](cli.md)
 
+### CSS Engine
+
+Color parsing, WCAG contrast utilities, shorthand expansion, variable
+resolution, computed style pipeline, and box model computation.
+
+**Exports:** `parseColor`, `colorToHex`, `colorToRgb`, `colorToHsl`,
+`relativeLuminance`, `contrastRatio`, `meetsWCAG`, `resolveCurrentColor`,
+`expandShorthand`, `resolveVariables`, `computeSpecificity`
+
+[Full CSS Engine Reference](css-engine.md)
+
 ## Design Notes
 
 All modules are designed to be used independently or together. There are no

@@ -269,3 +269,47 @@ describe('INHERITED_PROPERTIES', () => {
     assert.ok(!INHERITED_PROPERTIES.has('display'));
   });
 });
+
+describe('@supports rule parsing', () => {
+  it('should include rules inside @supports blocks', () => {
+    const rules = parseStyleSheet(
+      '@supports (display: grid) { .grid { display: grid; } }',
+    );
+    assert.equal(rules.length, 1);
+    assert.equal(rules[0]!.selector, '.grid');
+    assert.equal(rules[0]!.properties.get('display'), 'grid');
+  });
+
+  it('should handle @supports with multiple rules', () => {
+    const rules = parseStyleSheet(
+      '@supports (display: flex) { .a { color: red; } .b { color: blue; } }',
+    );
+    assert.equal(rules.length, 2);
+  });
+});
+
+describe(':root selector matching', () => {
+  it('should match :root on document element', () => {
+    const { matchesSelector } =
+      require('../../src/dom/selector.js') as typeof import('../../src/dom/selector.js');
+    const { Document } =
+      require('../../src/dom/index.js') as typeof import('../../src/dom/index.js');
+    const doc = new Document();
+    const html = doc.createElement('html');
+    doc.appendChild(html);
+    assert.equal(matchesSelector(html, ':root'), true);
+  });
+
+  it('should not match :root on non-root elements', () => {
+    const { matchesSelector } =
+      require('../../src/dom/selector.js') as typeof import('../../src/dom/selector.js');
+    const { Document } =
+      require('../../src/dom/index.js') as typeof import('../../src/dom/index.js');
+    const doc = new Document();
+    const html = doc.createElement('html');
+    doc.appendChild(html);
+    const div = doc.createElement('div');
+    html.appendChild(div);
+    assert.equal(matchesSelector(div, ':root'), false);
+  });
+});
