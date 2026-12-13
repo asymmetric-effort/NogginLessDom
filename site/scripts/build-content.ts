@@ -22,6 +22,7 @@ const routeMap: Array<[string, string]> = [
   ['docs/api/dom.md', 'api/dom'],
   ['docs/api/mocking.md', 'api/mocking'],
   ['docs/api/css-engine.md', 'api/css-engine'],
+  ['docs/api/test-coverage.md', 'api/test-coverage'],
   ['docs/README.md', 'docs'],
   ['docs/architecture.md', 'architecture'],
   ['docs/developer/README.md', 'developer'],
