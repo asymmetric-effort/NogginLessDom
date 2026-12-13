@@ -467,6 +467,21 @@ export function parseStyleSheet(css: string): CSSRule[] {
         i = j + 1;
         continue;
       }
+      // Check for @supports
+      const supportsMatch = /^@supports\s+([^{]+)\{/.exec(remaining);
+      if (supportsMatch) {
+        const supportsBlockStart = i + supportsMatch[0].length;
+        const j = findMatchingBrace(cleaned, supportsBlockStart);
+        if (j === -1) break;
+        // For DOM simulation, treat all @supports conditions as true
+        // since we support all standard CSS properties
+        const innerCSS = cleaned.slice(supportsBlockStart, j);
+        const innerRules = parseStyleSheet(innerCSS);
+        rules.push(...innerRules);
+        i = j + 1;
+        continue;
+      }
+
       i = skipAtRule(cleaned, i);
       continue;
     }
@@ -571,7 +586,33 @@ export function expandShorthand(
   }
 
   if (prop === 'background') {
-    result.set('background-color', value.trim());
+    // Simple heuristic: detect color vs other background sub-properties
+    const trimmed = value.trim();
+    const parts = trimmed.split(/\s+/);
+    for (const part of parts) {
+      if (part.startsWith('url(')) {
+        result.set('background-image', part);
+      } else if (
+        /^(repeat|no-repeat|repeat-x|repeat-y|space|round)$/.test(part)
+      ) {
+        result.set('background-repeat', part);
+      } else if (/^(scroll|fixed|local)$/.test(part)) {
+        result.set('background-attachment', part);
+      } else if (/^(cover|contain)$/.test(part)) {
+        result.set('background-size', part);
+      } else if (
+        part.startsWith('#') ||
+        part.startsWith('rgb') ||
+        part.startsWith('hsl') ||
+        /^(transparent|currentColor|inherit|initial)$/i.test(part) ||
+        /^[a-z]+$/.test(part)
+      ) {
+        result.set('background-color', part);
+      }
+    }
+    if (result.size === 0) {
+      result.set('background-color', trimmed);
+    }
     return result;
   }
 
@@ -602,6 +643,233 @@ export function expandShorthand(
     return result;
   }
 
+  if (prop === 'border-radius') {
+    const parts = value.trim().split(/\s+/);
+    if (parts.length === 1) {
+      result.set('border-top-left-radius', parts[0]!);
+      result.set('border-top-right-radius', parts[0]!);
+      result.set('border-bottom-right-radius', parts[0]!);
+      result.set('border-bottom-left-radius', parts[0]!);
+    } else if (parts.length === 2) {
+      result.set('border-top-left-radius', parts[0]!);
+      result.set('border-top-right-radius', parts[1]!);
+      result.set('border-bottom-right-radius', parts[0]!);
+      result.set('border-bottom-left-radius', parts[1]!);
+    } else if (parts.length === 3) {
+      result.set('border-top-left-radius', parts[0]!);
+      result.set('border-top-right-radius', parts[1]!);
+      result.set('border-bottom-right-radius', parts[2]!);
+      result.set('border-bottom-left-radius', parts[1]!);
+    } else {
+      result.set('border-top-left-radius', parts[0]!);
+      result.set('border-top-right-radius', parts[1]!);
+      result.set('border-bottom-right-radius', parts[2]!);
+      result.set('border-bottom-left-radius', parts[3]!);
+    }
+    return result;
+  }
+
+  if (prop === 'outline') {
+    const parts = value.trim().split(/\s+/);
+    for (const part of parts) {
+      if (
+        /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset|auto)$/.test(
+          part,
+        )
+      ) {
+        result.set('outline-style', part);
+      } else if (
+        /^[0-9]/.test(part) ||
+        part === 'thin' ||
+        part === 'medium' ||
+        part === 'thick'
+      ) {
+        result.set('outline-width', part);
+      } else {
+        result.set('outline-color', part);
+      }
+    }
+    return result;
+  }
+
+  if (prop === 'flex') {
+    const trimmed = value.trim();
+    if (trimmed === 'none') {
+      result.set('flex-grow', '0');
+      result.set('flex-shrink', '0');
+      result.set('flex-basis', 'auto');
+    } else if (trimmed === 'auto') {
+      result.set('flex-grow', '1');
+      result.set('flex-shrink', '1');
+      result.set('flex-basis', 'auto');
+    } else {
+      const parts = trimmed.split(/\s+/);
+      result.set('flex-grow', parts[0] ?? '0');
+      result.set('flex-shrink', parts[1] ?? '1');
+      result.set('flex-basis', parts[2] ?? 'auto');
+    }
+    return result;
+  }
+
+  if (prop === 'overflow') {
+    const parts = value.trim().split(/\s+/);
+    result.set('overflow-x', parts[0]!);
+    result.set('overflow-y', parts[1] ?? parts[0]!);
+    return result;
+  }
+
+  if (prop === 'gap') {
+    const parts = value.trim().split(/\s+/);
+    result.set('row-gap', parts[0]!);
+    result.set('column-gap', parts[1] ?? parts[0]!);
+    return result;
+  }
+
+  if (prop === 'place-items') {
+    const parts = value.trim().split(/\s+/);
+    result.set('align-items', parts[0]!);
+    result.set('justify-items', parts[1] ?? parts[0]!);
+    return result;
+  }
+
+  if (prop === 'place-content') {
+    const parts = value.trim().split(/\s+/);
+    result.set('align-content', parts[0]!);
+    result.set('justify-content', parts[1] ?? parts[0]!);
+    return result;
+  }
+
+  if (prop === 'place-self') {
+    const parts = value.trim().split(/\s+/);
+    result.set('align-self', parts[0]!);
+    result.set('justify-self', parts[1] ?? parts[0]!);
+    return result;
+  }
+
+  if (prop === 'list-style') {
+    const parts = value.trim().split(/\s+/);
+    for (const part of parts) {
+      if (/^(inside|outside)$/.test(part)) {
+        result.set('list-style-position', part);
+      } else if (part.startsWith('url(') || part === 'none') {
+        // 'none' could be type or image; prefer type if not already set
+        if (!result.has('list-style-type')) {
+          result.set('list-style-type', part);
+        } else {
+          result.set('list-style-image', part);
+        }
+      } else {
+        result.set('list-style-type', part);
+      }
+    }
+    return result;
+  }
+
+  if (prop === 'text-decoration') {
+    const parts = value.trim().split(/\s+/);
+    for (const part of parts) {
+      if (/^(underline|overline|line-through|none)$/.test(part)) {
+        result.set('text-decoration-line', part);
+      } else if (/^(solid|double|dotted|dashed|wavy)$/.test(part)) {
+        result.set('text-decoration-style', part);
+      } else {
+        result.set('text-decoration-color', part);
+      }
+    }
+    return result;
+  }
+
+  if (prop === 'transition') {
+    // transition: property duration timing-function delay
+    const parts = value.trim().split(/\s+/);
+    if (parts.length >= 1) result.set('transition-property', parts[0]!);
+    if (parts.length >= 2) result.set('transition-duration', parts[1]!);
+    if (parts.length >= 3) result.set('transition-timing-function', parts[2]!);
+    if (parts.length >= 4) result.set('transition-delay', parts[3]!);
+    return result;
+  }
+
+  if (prop === 'animation') {
+    // animation: name duration timing-function delay iteration-count direction fill-mode play-state
+    const parts = value.trim().split(/\s+/);
+    if (parts.length >= 1) result.set('animation-name', parts[0]!);
+    if (parts.length >= 2) result.set('animation-duration', parts[1]!);
+    if (parts.length >= 3) result.set('animation-timing-function', parts[2]!);
+    if (parts.length >= 4) result.set('animation-delay', parts[3]!);
+    if (parts.length >= 5) result.set('animation-iteration-count', parts[4]!);
+    if (parts.length >= 6) result.set('animation-direction', parts[5]!);
+    if (parts.length >= 7) result.set('animation-fill-mode', parts[6]!);
+    if (parts.length >= 8) result.set('animation-play-state', parts[7]!);
+    return result;
+  }
+
+  if (
+    prop === 'border-top' ||
+    prop === 'border-right' ||
+    prop === 'border-bottom' ||
+    prop === 'border-left'
+  ) {
+    const side = prop.replace('border-', '');
+    const parts = value.trim().split(/\s+/);
+    for (const part of parts) {
+      if (
+        /^(none|hidden|dotted|dashed|solid|double|groove|ridge|inset|outset)$/.test(
+          part,
+        )
+      ) {
+        result.set(`border-${side}-style`, part);
+      } else if (
+        /^[0-9]/.test(part) ||
+        part === 'thin' ||
+        part === 'medium' ||
+        part === 'thick'
+      ) {
+        result.set(`border-${side}-width`, part);
+      } else {
+        result.set(`border-${side}-color`, part);
+      }
+    }
+    return result;
+  }
+
+  if (prop === 'inset') {
+    const parts = value.trim().split(/\s+/);
+    if (parts.length === 1) {
+      result.set('top', parts[0]!);
+      result.set('right', parts[0]!);
+      result.set('bottom', parts[0]!);
+      result.set('left', parts[0]!);
+    } else if (parts.length === 2) {
+      result.set('top', parts[0]!);
+      result.set('right', parts[1]!);
+      result.set('bottom', parts[0]!);
+      result.set('left', parts[1]!);
+    } else if (parts.length === 3) {
+      result.set('top', parts[0]!);
+      result.set('right', parts[1]!);
+      result.set('bottom', parts[2]!);
+      result.set('left', parts[1]!);
+    } else {
+      result.set('top', parts[0]!);
+      result.set('right', parts[1]!);
+      result.set('bottom', parts[2]!);
+      result.set('left', parts[3]!);
+    }
+    return result;
+  }
+
+  if (prop === 'columns') {
+    const parts = value.trim().split(/\s+/);
+    for (const part of parts) {
+      if (/^[0-9]/.test(part) && !part.includes('px') && !part.includes('em')) {
+        result.set('column-count', part);
+      } else {
+        result.set('column-width', part);
+      }
+    }
+    return result;
+  }
+
   return result;
 }
 
@@ -621,7 +889,9 @@ export function isCustomProperty(property: string): boolean {
 export function resolveVariables(
   value: string,
   variableMap: Map<string, string>,
+  _resolvingSet?: Set<string>,
 ): string {
+  const resolving = _resolvingSet ?? new Set<string>();
   // Iteratively resolve var() references (handles nested vars)
   let result = value;
   const maxIterations = 10; // prevent infinite loops
@@ -647,13 +917,37 @@ export function resolveVariables(
       } else {
         varName = inner;
       }
-      const resolved = variableMap.get(varName);
-      if (resolved !== undefined) {
-        output += resolved;
-      } else if (fallback !== undefined) {
-        output += fallback;
+
+      // Cyclic variable detection
+      if (resolving.has(varName)) {
+        // Cycle detected — use fallback or empty string
+        output += fallback ?? '';
       } else {
-        output += match[0]; // leave as-is if unresolvable
+        const resolved = variableMap.get(varName);
+        if (resolved !== undefined) {
+          // Check if the resolved value itself contains var() references
+          if (resolved.includes('var(')) {
+            resolving.add(varName);
+            const recursiveResult = resolveVariables(
+              resolved,
+              variableMap,
+              resolving,
+            );
+            resolving.delete(varName);
+            // If recursive resolution returned empty (cycle), use fallback
+            if (recursiveResult === '' && fallback !== undefined) {
+              output += fallback;
+            } else {
+              output += recursiveResult;
+            }
+          } else {
+            output += resolved;
+          }
+        } else if (fallback !== undefined) {
+          output += fallback;
+        } else {
+          output += match[0]; // leave as-is if unresolvable
+        }
       }
       lastIndex = match.index + match[0].length;
     }

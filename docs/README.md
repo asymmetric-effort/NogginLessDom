@@ -38,6 +38,9 @@ Detailed documentation for every exported function, class, and matcher.
   graph export (JSON, DOT, Mermaid).
 - [CLI](api/cli.md) -- Command-line interface for running tests and
   performing dependency analysis.
+- [CSS Engine](api/css-engine.md) -- Color parsing, WCAG contrast
+  utilities, shorthand expansion, computed style resolution, and box
+  model computation.
 
 ## User Guide
 

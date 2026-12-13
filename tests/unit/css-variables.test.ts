@@ -114,4 +114,36 @@ describe('CSS Custom Properties (Variables)', () => {
     const result = resolveVariables('var(--color, blue)', variableMap);
     assert.equal(result, 'red');
   });
+
+  it('should detect cyclic var() references and use fallback', () => {
+    const variableMap = new Map<string, string>();
+    variableMap.set('--a', 'var(--b)');
+    variableMap.set('--b', 'var(--a)');
+    const result = resolveVariables('var(--a, fallback)', variableMap);
+    assert.equal(result, 'fallback');
+  });
+
+  it('should detect cyclic var() references and return empty when no fallback', () => {
+    const variableMap = new Map<string, string>();
+    variableMap.set('--x', 'var(--y)');
+    variableMap.set('--y', 'var(--x)');
+    const result = resolveVariables('var(--x)', variableMap);
+    assert.equal(result, '');
+  });
+
+  it('should handle var() inside calc()', () => {
+    const variableMap = new Map<string, string>();
+    variableMap.set('--size', '10px');
+    const result = resolveVariables('calc(var(--size) + 5px)', variableMap);
+    assert.equal(result, 'calc(10px + 5px)');
+  });
+
+  it('should handle deeply nested var() references', () => {
+    const variableMap = new Map<string, string>();
+    variableMap.set('--a', 'var(--b)');
+    variableMap.set('--b', 'var(--c)');
+    variableMap.set('--c', 'final');
+    const result = resolveVariables('var(--a)', variableMap);
+    assert.equal(result, 'final');
+  });
 });

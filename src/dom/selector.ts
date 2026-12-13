@@ -389,6 +389,12 @@ function matchesPseudo(node: Node, pseudo: PseudoSelector): boolean {
         return matchesCompound(node, complex.compounds[0]!);
       });
     }
+    case 'root': {
+      // :root matches the document element (no parent that is an Element)
+      if (!parent) return true; // detached element treated as root
+      // Check if parent is a Document (nodeType 9)
+      return parent.nodeType === 9;
+    }
     default:
       return false;
   }
