@@ -12,7 +12,7 @@ import {
   markElementAsserted,
   markEventAsserted,
 } from '../../src/coverage/test-coverage.js';
-import { Document, Element, Event } from '../../src/dom/index.js';
+import { Document, Event } from '../../src/dom/index.js';
 
 describe('Test Coverage API', () => {
   beforeEach(() => {
