@@ -284,6 +284,24 @@ export {
 } from './coverage/index.js';
 
 export {
+  enableTestCoverage,
+  disableTestCoverage,
+  getTestCoverageReport,
+  resetTestCoverage,
+  formatTestCoverageReport,
+  isTestCoverageEnabled,
+  enterAssertionContext,
+  exitAssertionContext,
+  markElementAsserted,
+  markEventAsserted,
+} from './coverage/test-coverage.js';
+export type {
+  TestCoverageConfig,
+  TestCoverageReport,
+  ThresholdResult,
+} from './coverage/test-coverage.js';
+
+export {
   buildImportGraph,
   matchGlob,
   filterPaths,

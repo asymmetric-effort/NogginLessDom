@@ -104,6 +104,17 @@ resolution, computed style pipeline, and box model computation.
 
 [Full CSS Engine Reference](css-engine.md)
 
+### Test Coverage
+
+Unified test coverage tracking across TypeScript, CSS, and DOM
+dimensions. Measures which CSS properties, DOM elements, and events
+are asserted by tests — not just which code paths executed.
+
+**Exports:** `enableTestCoverage`, `disableTestCoverage`,
+`getTestCoverageReport`, `resetTestCoverage`, `formatTestCoverageReport`
+
+[Full Test Coverage Reference](test-coverage.md)
+
 ## Design Notes
 
 All modules are designed to be used independently or together. There are no

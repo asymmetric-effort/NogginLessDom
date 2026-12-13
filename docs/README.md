@@ -41,6 +41,8 @@ Detailed documentation for every exported function, class, and matcher.
 - [CSS Engine](api/css-engine.md) -- Color parsing, WCAG contrast
   utilities, shorthand expansion, computed style resolution, and box
   model computation.
+- [Test Coverage](api/test-coverage.md) -- Unified test coverage
+  tracking across TypeScript, CSS, and DOM dimensions.
 
 ## User Guide
 
