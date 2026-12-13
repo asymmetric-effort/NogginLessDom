@@ -99,14 +99,15 @@ let _Document: typeof import('../dom/index.js').Document | null = null;
 
 function loadClasses(): void {
   if (!_CSSStyleDeclaration) {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const style =
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
       require('../dom/style.js') as typeof import('../dom/style.js');
     _CSSStyleDeclaration = style.CSSStyleDeclaration;
   }
   if (!_Element) {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const dom = require('../dom/index.js') as typeof import('../dom/index.js');
+    const dom =
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require('../dom/index.js') as typeof import('../dom/index.js');
     _Element = dom.Element;
     _Document = dom.Document;
   }
