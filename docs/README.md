@@ -24,7 +24,7 @@ Detailed documentation for every exported function, class, and matcher.
 - [Test Runner](api/test-runner.md) -- `describe`, `it`, `test`, lifecycle
   hooks, modifiers (`skip`, `only`, `todo`, `each`, `retry`, `shuffle`),
   reporters, watch mode, and dependency analysis tools.
-- [Assertions](api/assertions.md) -- `expect()` with 30+ matchers, `.not`,
+- [Assertions](api/assertions.md) -- `expect()` with 47+ matchers, `.not`,
   `.resolves`, `.rejects`, asymmetric matchers, custom matchers, assertion
   tracking, and snapshot testing.
 - [DOM Simulation](api/dom.md) -- `Document`, `Element`, `Node`, 29 typed
