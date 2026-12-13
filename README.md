@@ -14,14 +14,14 @@ utilities, code coverage, snapshot testing, and dependency analysis -- all with
 using only Node.js built-in modules. No third-party code ships to consumers,
 eliminating the supply chain attack surface entirely.
 
-**v0.0.25** -- 80 source files, 28K+ lines of TypeScript, 3100+ tests.
+**v0.0.45** -- 86 source files, 32K+ lines of TypeScript, 4200+ tests.
 
 ## Key Features
 
 - **Test Runner** -- `describe`, `it`, `test` with `skip`, `only`, `todo`,
   `concurrent`, `each`, `shuffle`, `retry`, `fails`, `skipIf`, `runIf`,
   and full lifecycle hooks
-- **30+ Assertions** -- `expect()` with equality, truthiness, type, numeric,
+- **47+ Assertions** -- `expect()` with equality, truthiness, type, numeric,
   string, collection, exception, mock, and snapshot matchers plus `.not`,
   `.resolves`, `.rejects` modifiers
 - **DOM Simulation** -- `Document`, `Element`, 29 typed HTML elements, 20
@@ -29,7 +29,7 @@ eliminating the supply chain attack surface entirely.
   IndexedDB, Web Workers, WebSocket, and more
 - **Mocking** -- `fn()`, `spyOn()`, module mocking, fake timers with full
   `Date` mocking, global/env stubbing, and async utilities
-- **Code Coverage** -- V8 and Istanbul providers, 11 reporters, configurable
+- **Code Coverage** -- V8 and Istanbul providers, 12 reporters, configurable
   thresholds, source map support, per-test tracking
 - **Dependency Analysis** -- circular import detection, import depth analysis,
   unused import detection, dependency graph visualization
@@ -239,7 +239,7 @@ Full documentation is available in the [`docs/`](docs/) directory:
 | **Assertions**  | `expect()` with 30+ matchers, `.not`, `.resolves`, `.rejects`                  | [assertions.md](docs/api/assertions.md)   |
 | **DOM**         | `Document`, `Element`, 29 HTML elements, 20 event types, `Window`, `Storage`   | [dom.md](docs/api/dom.md)                 |
 | **Mocking**     | `fn`, `spyOn`, `mock`, `vi`, `useFakeTimers`, module mocking                   | [mocking.md](docs/api/mocking.md)         |
-| **Coverage**    | V8 + Istanbul providers, 11 reporters, thresholds, per-test tracking           | [architecture.md](docs/architecture.md)   |
+| **Coverage**    | V8 + Istanbul providers, 12 reporters, thresholds, per-test tracking           | [coverage.md](docs/api/coverage.md)       |
 | **Snapshots**   | `toMatchSnapshot`, `toMatchInlineSnapshot`, custom serializers                 | [assertions.md](docs/api/assertions.md)   |
 
 ## Development
