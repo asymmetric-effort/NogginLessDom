@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: asymmetric-effort/actions/actions/checkout@main
-      - uses: asymmetric-effort/actions/actions/setup-bun@main
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
@@ -36,7 +36,7 @@ jobs:
     needs: lint
     steps:
       - uses: asymmetric-effort/actions/actions/checkout@main
-      - uses: asymmetric-effort/actions/actions/setup-bun@main
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
@@ -48,7 +48,7 @@ jobs:
     needs: test
     steps:
       - uses: asymmetric-effort/actions/actions/checkout@main
-      - uses: asymmetric-effort/actions/actions/setup-bun@main
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
@@ -63,7 +63,7 @@ jobs:
     needs: build-lib
     steps:
       - uses: asymmetric-effort/actions/actions/checkout@main
-      - uses: asymmetric-effort/actions/actions/setup-bun@main
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
@@ -76,7 +76,7 @@ jobs:
     needs: build-lib
     steps:
       - uses: asymmetric-effort/actions/actions/checkout@main
-      - uses: asymmetric-effort/actions/actions/setup-bun@main
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - run: bun install --frozen-lockfile
@@ -93,7 +93,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - uses: asymmetric-effort/actions/actions/checkout@main
-      - uses: asymmetric-effort/actions/actions/setup-bun@main
+      - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
       - name: Install site dependencies
